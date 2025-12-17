@@ -38,6 +38,10 @@ iter_leaves() → yields (path_tuple, value)
 
 to_flat_dict() → {"A.B.C": 3, ...}
 
+Search by path with glob patterns using find():
+
+find("Bocata*Tomate") → list of PathProxy for matching paths
+
 Installation
 
 No dependencies. Just copy supertree.py into your project (or package it later).

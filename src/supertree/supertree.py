@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from fnmatch import fnmatchcase
 from typing import Any, Iterator
 
 from .pathproxy import PathProxy, _is_dot_key, _VALUE, _to_plain_any, _iter_leaves_any
@@ -61,6 +62,21 @@ class SuperTree:
 
     def to_flat_dict(self, sep: str = ".") -> dict[str, Any]:
         return {sep.join(path): v for path, v in self.iter_leaves()}
+
+    def find(self, pattern: str, sep: str = ".") -> list[PathProxy]:
+        """Encuentra rutas que coincidan con el patrón estilo glob.
+
+        El patrón se compara contra la ruta en formato "A.B.C" usando fnmatch,
+        por lo que admite comodines como "*" y "?".
+        Devuelve la lista de PathProxy para cada coincidencia, de modo que
+        puedas inspeccionar el valor, los hijos o la ruta textual.
+        """
+
+        matches: list[PathProxy] = []
+        for path, _ in self.iter_leaves():
+            if fnmatchcase(sep.join(path), pattern):
+                matches.append(PathProxy(self, path))
+        return matches
 
     def __repr__(self) -> str:
         return f"SuperTree({self.to_plain()!r})"

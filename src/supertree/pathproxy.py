@@ -152,6 +152,10 @@ class PathProxy:
             return {}
         return {str(k): v for k, v in x.items() if k is not _VALUE}
 
+    def path_str(self, sep: str = ".") -> str:
+        """Devuelve la ruta actual en formato "A.B.C" (configurable)."""
+        return sep.join(self.path)
+
     def to_plain(self) -> Any:
         """Versión serializable del subárbol en esta ruta."""
         try:
